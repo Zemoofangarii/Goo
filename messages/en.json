@@ -1,0 +1,112 @@
+{
+  "common": {
+    "bookNow": "Book now", "viewAll": "View all", "perNight": "/ night", "perWeek": "/ week", "perMonth": "/ month",
+    "night": "night", "nights": "nights", "guests": "guests", "bedrooms": "bedrooms", "bathrooms": "bathrooms",
+    "sqm": "m²", "floor": "Floor", "from": "From", "send": "Send", "save": "Save", "cancel": "Cancel",
+    "delete": "Delete", "edit": "Edit", "add": "Add new", "back": "Back", "reset": "Reset", "all": "All",
+    "any": "Any", "view": "View", "yes": "Yes", "no": "No", "bed": "Bed", "bath": "Bath", "guest": "Guests",
+    "loading": "Loading…", "optional": "Optional", "theme": "Toggle theme", "language": "Switch language", "menu": "Menu"
+  },
+  "nav": { "home": "Home", "units": "Apartments", "about": "About", "contact": "Contact", "faq": "FAQ", "admin": "Admin", "login": "Sign in", "logout": "Sign out" },
+  "hero": {
+    "eyebrow": "Furnished apartments · Daily · Weekly · Monthly",
+    "title1": "Live in the city,",
+    "title2": "on your own terms.",
+    "subtitle": "Hand-picked furnished apartments you can book for a night, a week or a month. Flat pricing, no hidden fees, keys in your hand fast.",
+    "cta": "Explore apartments",
+    "cta2": "How it works",
+    "stat1": "Apartments", "stat2": "Happy guests", "stat3": "Avg. rating",
+    "scroll": "Scroll"
+  },
+  "search": { "where": "Where", "anywhere": "Anywhere", "checkIn": "Check-in", "checkOut": "Check-out", "guests": "Guests", "find": "Find a place" },
+  "periods": {
+    "eyebrow": "Flexible stays",
+    "title": "Pay for exactly the time you need.",
+    "subtitle": "The longer you stay, the less you pay per night. Rates switch automatically.",
+    "daily": "Daily", "weekly": "Weekly", "monthly": "Monthly",
+    "dailyDesc": "1–6 nights. Perfect for quick trips, events and transit.",
+    "weeklyDesc": "7–27 nights. Save up to 20% against the daily rate.",
+    "monthlyDesc": "28+ nights. Our best rate for relocations and projects.",
+    "save": "Save up to"
+  },
+  "featured": { "eyebrow": "Featured", "title": "Apartments guests love", "subtitle": "A small, carefully kept collection — every unit is inspected before it is listed." },
+  "how": {
+    "eyebrow": "How it works", "title": "From search to sofa in three steps.",
+    "s1t": "Choose your dates", "s1d": "Pick a daily, weekly or monthly stay. The price updates instantly.",
+    "s2t": "Send a request", "s2d": "Tell us who is coming. We confirm availability within the hour.",
+    "s3t": "Check in & relax", "s3d": "Self check-in, fresh linen, fast wifi. Support is one message away."
+  },
+  "why": {
+    "eyebrow": "Why Goo", "title": "Hotel standards. Home comfort.",
+    "f1t": "Verified units", "f1d": "Every apartment is inspected, photographed and deep-cleaned between stays.",
+    "f2t": "Transparent pricing", "f2d": "Utilities, internet and cleaning are in the rate. What you see is what you pay.",
+    "f3t": "Fast support", "f3d": "A real person on WhatsApp, Arabic or English, seven days a week.",
+    "f4t": "Flexible terms", "f4d": "Extend, swap units or cancel free up to 48 hours before arrival."
+  },
+  "testimonials": { "eyebrow": "Guests", "title": "Kind words from recent stays" },
+  "faq": { "eyebrow": "FAQ", "title": "Good questions", "subtitle": "Can't find your answer? Message us." },
+  "cta": { "title": "Your next stay is a few clicks away.", "subtitle": "Tell us your dates and we will handle the rest.", "button": "Browse apartments" },
+  "units": {
+    "eyebrow": "Apartments", "title": "Find your place", "subtitle": "Filter by city, size and budget.",
+    "found": "{count, plural, =0 {No apartments} one {1 apartment} other {# apartments}}",
+    "none": "No apartments match these filters.", "city": "City", "beds": "Bedrooms", "guests": "Guests",
+    "min": "Min price / night", "max": "Max price / night", "sort": "Sort",
+    "sortNew": "Featured", "sortAsc": "Price: low to high", "sortDesc": "Price: high to low", "apply": "Apply filters"
+  },
+  "unit": {
+    "about": "About this apartment", "amenities": "Amenities", "location": "Location",
+    "details": "Details", "rates": "Rates",
+    "bookTitle": "Request a booking", "checkIn": "Check-in", "checkOut": "Check-out", "guests": "Guests",
+    "name": "Full name", "phone": "Phone / WhatsApp", "email": "Email", "notes": "Notes (optional)",
+    "request": "Request booking", "stay": "Your stay", "avg": "avg. per night", "total": "Total",
+    "applied": "{period} rate applied", "selectDates": "Choose dates to see your price.",
+    "success": "Request sent! We will confirm by phone or WhatsApp shortly.",
+    "error": "Something went wrong. Please try again or message us on WhatsApp.",
+    "invalid": "Please check your dates and details.",
+    "busy": "These dates are not available.",
+    "notFound": "Apartment not found", "whatsapp": "Ask on WhatsApp"
+  },
+  "amenities": {
+    "wifi": "Fast wifi", "ac": "Air conditioning", "kitchen": "Full kitchen", "washer": "Washer", "parking": "Parking",
+    "tv": "Smart TV", "balcony": "Balcony", "pool": "Pool", "gym": "Gym", "security": "24/7 security",
+    "elevator": "Elevator", "workspace": "Workspace"
+  },
+  "about": {
+    "eyebrow": "About", "title": "A better way to rent furnished apartments.",
+    "p1": "Goo started with a simple idea: renting a furnished apartment should be as easy as booking a hotel, and feel more like home.",
+    "p2": "We curate a small portfolio of apartments in the city's best neighbourhoods, manage every detail ourselves, and let you choose the length of stay that fits — a night, a week or a month.",
+    "v1t": "Curated", "v1d": "Quality over quantity.", "v2t": "Flexible", "v2d": "Stay as long as you need.", "v3t": "Personal", "v3d": "Real people, fast replies."
+  },
+  "contact": {
+    "eyebrow": "Contact", "title": "Let's talk.", "subtitle": "Questions, long-stay quotes or group bookings — we usually reply within the hour.",
+    "name": "Your name", "email": "Email", "phone": "Phone", "message": "Message", "send": "Send message",
+    "sent": "Thanks! Your message is on its way.", "error": "Could not send. Please try again.",
+    "call": "Call", "write": "Email", "visit": "Visit"
+  },
+  "footer": { "tagline": "Furnished apartments for a night, a week or a month.", "explore": "Explore", "company": "Company", "rights": "All rights reserved." },
+  "auth": {
+    "title": "Welcome back", "subtitle": "Sign in to manage Goo.", "email": "Email", "password": "Password",
+    "signin": "Sign in", "error": "Wrong email or password.", "notAdmin": "This account is not an admin.",
+    "notConfigured": "Supabase is not connected yet. Add your keys to .env.local to enable sign-in."
+  },
+  "admin": {
+    "title": "Admin", "dashboard": "Dashboard", "units": "Apartments", "bookings": "Bookings", "inquiries": "Messages",
+    "testimonials": "Testimonials", "faqs": "FAQs", "viewSite": "View site", "welcome": "Welcome back",
+    "setupTitle": "Connect Supabase to start managing content",
+    "setupBody": "Create a Supabase project, run supabase/migrations/0001_init.sql, then copy .env.example to .env.local and fill in your URL and anon key. The README has the full steps.",
+    "stats": { "units": "Apartments", "pending": "Pending requests", "confirmed": "Confirmed", "messages": "Unread messages", "revenue": "Confirmed revenue" },
+    "recent": "Recent booking requests", "empty": "Nothing here yet.",
+    "unit": {
+      "newTitle": "New apartment", "editTitle": "Edit apartment", "slug": "Slug (URL)", "titleEn": "Title (English)", "titleAr": "Title (Arabic)",
+      "descEn": "Description (English)", "descAr": "Description (Arabic)", "cityEn": "City (English)", "cityAr": "City (Arabic)",
+      "districtEn": "District (English)", "districtAr": "District (Arabic)", "daily": "Daily price", "weekly": "Weekly price",
+      "monthly": "Monthly price", "currency": "Currency", "bedrooms": "Bedrooms", "bathrooms": "Bathrooms", "guests": "Max guests",
+      "area": "Area (m²)", "floor": "Floor", "amenities": "Amenities", "images": "Images", "upload": "Upload images",
+      "imageUrls": "Image URLs (one per line — first is the cover)", "featured": "Featured on home page", "published": "Published",
+      "saved": "Saved", "deleteConfirm": "Delete this apartment?"
+    },
+    "status": { "pending": "Pending", "confirmed": "Confirmed", "cancelled": "Cancelled" },
+    "cols": { "guest": "Guest", "unit": "Apartment", "dates": "Dates", "total": "Total", "status": "Status", "date": "Received", "actions": "Actions", "name": "Name", "contact": "Contact", "message": "Message", "rating": "Rating", "text": "Text", "question": "Question", "answer": "Answer", "order": "Order", "role": "Role" },
+    "markRead": "Mark read", "confirm": "Confirm", "cancelBooking": "Cancel"
+  }
+}
