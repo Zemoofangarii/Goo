@@ -12,6 +12,22 @@ async function guard() {
 const refresh = () => revalidatePath("/", "layout");
 
 /* ───────── units ───────── */
+/** "Skyline Studio 2" -> "skyline-studio-2"; never empty, always URL-safe. */
+function slugify(input: string) {
+  const slug = input
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return slug || `unit-${Date.now().toString(36)}`;
+}
+/** Accepts "egp", " EGP ", falls back to EGP for anything that is not 3 letters. */
+function normalizeCurrency(input: string) {
+  const c = input.trim().toUpperCase();
+  return /^[A-Z]{3}$/.test(c) ? c : "EGP";
+}
+
 const unitSchema = z.object({
   slug: z.string().trim().min(2).regex(/^[a-z0-9-]+$/, "slug"),
   title_en: z.string().trim().min(1),
@@ -35,7 +51,10 @@ const unitSchema = z.object({
 export async function saveUnit(fd: FormData) {
   const { sb } = await guard();
   const id = String(fd.get("id") ?? "");
-  const parsed = unitSchema.safeParse(Object.fromEntries(fd));
+  const raw = Object.fromEntries(fd) as Record<string, FormDataEntryValue>;
+  raw.slug = slugify(String(raw.slug ?? "") || String(raw.title_en ?? ""));
+  raw.currency = normalizeCurrency(String(raw.currency ?? ""));
+  const parsed = unitSchema.safeParse(raw);
   if (!parsed.success) throw new Error("Invalid unit data: " + parsed.error.issues.map((i) => i.path.join(".")).join(", "));
 
   // images: pasted URLs + uploaded files

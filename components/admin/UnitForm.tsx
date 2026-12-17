@@ -26,7 +26,7 @@ export async function UnitForm({ unit }: { unit?: Unit }) {
         <F label={t("titleEn")}><input name="title_en" required defaultValue={unit?.title_en} className="field" dir="ltr" /></F>
         <F label={t("titleAr")}><input name="title_ar" required defaultValue={unit?.title_ar} className="field" dir="rtl" /></F>
         <F label={t("slug")} className="sm:col-span-2">
-          <input name="slug" required pattern="[a-z0-9-]+" defaultValue={unit?.slug} className="field" dir="ltr" placeholder="skyline-studio-new-cairo" />
+          <input name="slug" defaultValue={unit?.slug} className="field" dir="ltr" placeholder="skyline-studio-new-cairo (auto from English title if empty)" />
         </F>
         <F label={t("descEn")}><textarea name="description_en" defaultValue={unit?.description_en} className="field" dir="ltr" /></F>
         <F label={t("descAr")}><textarea name="description_ar" defaultValue={unit?.description_ar} className="field" dir="rtl" /></F>
@@ -40,7 +40,7 @@ export async function UnitForm({ unit }: { unit?: Unit }) {
         <F label={t("daily")}><input name="price_daily" type="number" min={0} step="1" required defaultValue={unit?.price_daily ?? 0} className="field" dir="ltr" /></F>
         <F label={t("weekly")}><input name="price_weekly" type="number" min={0} step="1" required defaultValue={unit?.price_weekly ?? 0} className="field" dir="ltr" /></F>
         <F label={t("monthly")}><input name="price_monthly" type="number" min={0} step="1" required defaultValue={unit?.price_monthly ?? 0} className="field" dir="ltr" /></F>
-        <F label={t("currency")}><input name="currency" required maxLength={3} defaultValue={unit?.currency ?? "EGP"} className="field uppercase" dir="ltr" /></F>
+        <F label={t("currency")}><input name="currency" maxLength={3} placeholder="EGP" defaultValue={unit?.currency ?? "EGP"} className="field uppercase" dir="ltr" /></F>
         <F label={t("bedrooms")}><input name="bedrooms" type="number" min={0} required defaultValue={unit?.bedrooms ?? 1} className="field" dir="ltr" /></F>
         <F label={t("bathrooms")}><input name="bathrooms" type="number" min={0} required defaultValue={unit?.bathrooms ?? 1} className="field" dir="ltr" /></F>
         <F label={t("guests")}><input name="guests" type="number" min={1} required defaultValue={unit?.guests ?? 2} className="field" dir="ltr" /></F>
