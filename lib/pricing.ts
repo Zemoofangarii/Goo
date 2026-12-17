@@ -26,9 +26,12 @@ export function quote(
   return { period, nights, perNight, total: Math.round(perNight * nights) };
 }
 
-export const money = (n: number, currency: string, locale: string) =>
-  new Intl.NumberFormat(locale === "ar" ? "ar-EG" : "en-US", {
-    style: "currency",
-    currency,
-    maximumFractionDigits: 0,
-  }).format(n);
+/** Egyptian pound is shown as "LE" (EN) / "ج.م" (AR); other currencies use Intl. */
+export const money = (n: number, currency: string, locale: string) => {
+  const ar = locale === "ar";
+  if (currency === "EGP") {
+    const num = new Intl.NumberFormat(ar ? "ar-EG" : "en-US", { maximumFractionDigits: 0 }).format(n);
+    return ar ? `${num} ج.م` : `LE ${num}`;
+  }
+  return new Intl.NumberFormat(ar ? "ar-EG" : "en-US", { style: "currency", currency, maximumFractionDigits: 0 }).format(n);
+};

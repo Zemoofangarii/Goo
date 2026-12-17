@@ -22,11 +22,6 @@ function slugify(input: string) {
     .replace(/^-+|-+$/g, "");
   return slug || `unit-${Date.now().toString(36)}`;
 }
-/** Accepts "egp", " EGP ", falls back to EGP for anything that is not 3 letters. */
-function normalizeCurrency(input: string) {
-  const c = input.trim().toUpperCase();
-  return /^[A-Z]{3}$/.test(c) ? c : "EGP";
-}
 
 const unitSchema = z.object({
   slug: z.string().trim().min(2).regex(/^[a-z0-9-]+$/, "slug"),
@@ -53,9 +48,19 @@ export async function saveUnit(fd: FormData) {
   const id = String(fd.get("id") ?? "");
   const raw = Object.fromEntries(fd) as Record<string, FormDataEntryValue>;
   raw.slug = slugify(String(raw.slug ?? "") || String(raw.title_en ?? ""));
-  raw.currency = normalizeCurrency(String(raw.currency ?? ""));
+  raw.currency = "EGP"; // all units are priced in Egyptian pounds (shown as LE)
   const parsed = unitSchema.safeParse(raw);
   if (!parsed.success) throw new Error("Invalid unit data: " + parsed.error.issues.map((i) => i.path.join(".")).join(", "));
+
+  // slug must be unique: for a new unit, suffix -2, -3… if it is taken
+  if (!id) {
+    const base = parsed.data.slug;
+    for (let n = 2; ; n++) {
+      const { data: hit } = await sb.from("units").select("id").eq("slug", parsed.data.slug).maybeSingle();
+      if (!hit) break;
+      parsed.data.slug = `${base}-${n}`;
+    }
+  }
 
   // images: pasted URLs + uploaded files
   const urls = String(fd.get("image_urls") ?? "").split("\n").map((s) => s.trim()).filter(Boolean);
@@ -153,4 +158,41 @@ export async function deleteFaq(id: string) {
   const { sb } = await guard();
   await sb.from("faqs").delete().eq("id", id);
   refresh();
+}
+
+/* ───────── translation (admin form helper) ───────── */
+/** Splits text into chunks the free translation API accepts (≤ ~450 chars), on sentence boundaries. */
+function chunkText(text: string, max = 450) {
+  const parts = text.split(/(?<=[.!؟?\n])\s*/).filter(Boolean);
+  const out: string[] = [];
+  let cur = "";
+  for (const p of parts) {
+    if ((cur + " " + p).length > max && cur) { out.push(cur); cur = p; } else cur = cur ? cur + " " + p : p;
+  }
+  if (cur) out.push(cur);
+  return out.flatMap((c) => (c.length > max ? c.match(new RegExp(`.{1,${max}}`, "gs")) ?? [c] : [c]));
+}
+
+/** Arabic → English for the unit form. Returns null on any failure so the UI can stay manual. */
+export async function translateArToEn(text: string): Promise<string | null> {
+  await requireAdmin();
+  const src = text.trim();
+  if (!src || src.length > 4000) return null;
+  try {
+    const done: string[] = [];
+    for (const chunk of chunkText(src)) {
+      const res = await fetch(
+        `https://api.mymemory.translated.net/get?langpair=ar|en&q=${encodeURIComponent(chunk)}`,
+        { cache: "no-store", signal: AbortSignal.timeout(8000) },
+      );
+      if (!res.ok) return null;
+      const json = (await res.json()) as { responseData?: { translatedText?: string }; responseStatus?: number | string };
+      const out = json.responseData?.translatedText;
+      if (!out || Number(json.responseStatus) !== 200) return null;
+      done.push(out);
+    }
+    return done.join(" ").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
+  } catch {
+    return null;
+  }
 }

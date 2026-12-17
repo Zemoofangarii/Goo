@@ -3,6 +3,9 @@ import { AMENITIES } from "@/lib/config";
 import { saveUnit } from "@/lib/admin-actions";
 import type { Unit } from "@/lib/types";
 import { Link } from "@/i18n/routing";
+import { TranslatedField } from "./TranslatedField";
+import { LocationFields } from "./LocationFields";
+import { ImageUploader } from "./ImageUploader";
 
 function F({ label, children, className = "" }: { label: string; children: React.ReactNode; className?: string }) {
   return (
@@ -23,24 +26,26 @@ export async function UnitForm({ unit }: { unit?: Unit }) {
       {unit && <input type="hidden" name="id" value={unit.id} />}
 
       <section className="card grid gap-4 p-6 sm:grid-cols-2">
-        <F label={t("titleEn")}><input name="title_en" required defaultValue={unit?.title_en} className="field" dir="ltr" /></F>
-        <F label={t("titleAr")}><input name="title_ar" required defaultValue={unit?.title_ar} className="field" dir="rtl" /></F>
-        <F label={t("slug")} className="sm:col-span-2">
-          <input name="slug" defaultValue={unit?.slug} className="field" dir="ltr" placeholder="skyline-studio-new-cairo (auto from English title if empty)" />
-        </F>
-        <F label={t("descEn")}><textarea name="description_en" defaultValue={unit?.description_en} className="field" dir="ltr" /></F>
-        <F label={t("descAr")}><textarea name="description_ar" defaultValue={unit?.description_ar} className="field" dir="rtl" /></F>
-        <F label={t("cityEn")}><input name="city_en" defaultValue={unit?.city_en} className="field" dir="ltr" /></F>
-        <F label={t("cityAr")}><input name="city_ar" defaultValue={unit?.city_ar} className="field" dir="rtl" /></F>
-        <F label={t("districtEn")}><input name="district_en" defaultValue={unit?.district_en} className="field" dir="ltr" /></F>
-        <F label={t("districtAr")}><input name="district_ar" defaultValue={unit?.district_ar} className="field" dir="rtl" /></F>
+        <TranslatedField slug={{ name: "slug", label: t("slug"), defaultValue: unit?.slug, editLabel: t("editSlug"), hint: t("slugHint") }} arName="title_ar" enName="title_en" arLabel={t("titleAr")} enLabel={t("titleEn")} arDefault={unit?.title_ar} enDefault={unit?.title_en} required autoLabel={t("translating")} failLabel={t("translateFail")} retranslate={t("translate")} />
+        <TranslatedField multiline arName="description_ar" enName="description_en" arLabel={t("descAr")} enLabel={t("descEn")} arDefault={unit?.description_ar} enDefault={unit?.description_en} autoLabel={t("translating")} failLabel={t("translateFail")} retranslate={t("translate")} />
+        <LocationFields
+          initial={{ cityEn: unit?.city_en, cityAr: unit?.city_ar, districtEn: unit?.district_en, districtAr: unit?.district_ar }}
+          labels={{
+            city: t("city"), district: t("district"), selectCity: t("selectCity"), selectDistrict: t("selectDistrict"),
+            searchCity: t("searchCity"), searchDistrict: t("searchDistrict"), noResults: t("noResults"),
+            useCustom: t("useCustom"), pickCityFirst: t("pickCityFirst"),
+          }}
+        />
       </section>
 
       <section className="card grid gap-4 p-6 sm:grid-cols-2 lg:grid-cols-4">
         <F label={t("daily")}><input name="price_daily" type="number" min={0} step="1" required defaultValue={unit?.price_daily ?? 0} className="field" dir="ltr" /></F>
         <F label={t("weekly")}><input name="price_weekly" type="number" min={0} step="1" required defaultValue={unit?.price_weekly ?? 0} className="field" dir="ltr" /></F>
         <F label={t("monthly")}><input name="price_monthly" type="number" min={0} step="1" required defaultValue={unit?.price_monthly ?? 0} className="field" dir="ltr" /></F>
-        <F label={t("currency")}><input name="currency" maxLength={3} placeholder="EGP" defaultValue={unit?.currency ?? "EGP"} className="field uppercase" dir="ltr" /></F>
+        <F label={t("currency")}>
+          <input type="hidden" name="currency" value="EGP" />
+          <input readOnly value="LE" aria-readonly className="field cursor-not-allowed opacity-70" dir="ltr" />
+        </F>
         <F label={t("bedrooms")}><input name="bedrooms" type="number" min={0} required defaultValue={unit?.bedrooms ?? 1} className="field" dir="ltr" /></F>
         <F label={t("bathrooms")}><input name="bathrooms" type="number" min={0} required defaultValue={unit?.bathrooms ?? 1} className="field" dir="ltr" /></F>
         <F label={t("guests")}><input name="guests" type="number" min={1} required defaultValue={unit?.guests ?? 2} className="field" dir="ltr" /></F>
@@ -62,20 +67,10 @@ export async function UnitForm({ unit }: { unit?: Unit }) {
 
       <section className="card grid gap-4 p-6">
         <h3 className="label !mb-0">{t("images")}</h3>
-        {unit && unit.images.length > 0 && (
-          <div className="flex flex-wrap gap-2">
-            {unit.images.map((src) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img key={src} src={src} alt="" className="size-20 rounded-xl object-cover" />
-            ))}
-          </div>
-        )}
-        <F label={t("imageUrls")}>
-          <textarea name="image_urls" defaultValue={unit?.images.join("\n")} className="field !min-h-28 font-mono text-xs" dir="ltr" />
-        </F>
-        <F label={t("upload")}>
-          <input name="files" type="file" accept="image/*" multiple className="field !py-2.5" />
-        </F>
+        <ImageUploader
+          initial={unit?.images ?? []}
+          labels={{ add: t("upload"), hint: t("uploadHint"), cover: t("cover"), remove: t("remove"), urls: t("imageUrls"), urlsPlaceholder: "https://…" }}
+        />
       </section>
 
       <div className="flex flex-wrap items-center gap-6">

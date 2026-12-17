@@ -98,11 +98,11 @@
     "recent": "Recent booking requests", "empty": "Nothing here yet.",
     "unit": {
       "newTitle": "New apartment", "editTitle": "Edit apartment", "slug": "Slug (URL)", "titleEn": "Title (English)", "titleAr": "Title (Arabic)",
-      "descEn": "Description (English)", "descAr": "Description (Arabic)", "cityEn": "City (English)", "cityAr": "City (Arabic)",
+      "descEn": "Description (English)", "descAr": "Description (Arabic)", "city": "City", "selectCity": "Select a city", "searchCity": "Search cities…", "noResults": "No results", "district": "District", "selectDistrict": "Select a district", "searchDistrict": "Search or type a district…", "useCustom": "Add \"{q}\"", "pickCityFirst": "Select a city first", "translating": "Translating…", "translate": "Auto-translate", "translateFail": "Could not translate automatically — type it manually.", "editSlug": "Edit manually", "slugHint": "Changing the slug of a published unit breaks its old links.", "cityEn": "City (English)", "cityAr": "City (Arabic)",
       "districtEn": "District (English)", "districtAr": "District (Arabic)", "daily": "Daily price", "weekly": "Weekly price",
       "monthly": "Monthly price", "currency": "Currency", "bedrooms": "Bedrooms", "bathrooms": "Bathrooms", "guests": "Max guests",
       "area": "Area (m²)", "floor": "Floor", "amenities": "Amenities", "images": "Images", "upload": "Upload images",
-      "imageUrls": "Image URLs (one per line — first is the cover)", "featured": "Featured on home page", "published": "Published",
+      "uploadHint": "Click or drag & drop — the first image is the cover", "cover": "Cover", "remove": "Remove", "imageUrls": "Image URLs (one per line)", "featured": "Featured on home page", "published": "Published",
       "saved": "Saved", "deleteConfirm": "Delete this apartment?"
     },
     "status": { "pending": "Pending", "confirmed": "Confirmed", "cancelled": "Cancelled" },
