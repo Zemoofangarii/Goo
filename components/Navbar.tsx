@@ -38,7 +38,7 @@ export function Navbar({ role }: { role: "admin" | "user" | null }) {
       }`}
     >
       <div className="container-x flex items-center justify-between gap-4">
-        <Link href="/" className="display text-3xl font-semibold tracking-tight" onClick={() => setOpen(false)}>
+        <Link href="/" className="display text-3xl" onClick={() => setOpen(false)}>
           <span dir="ltr" className="inline-block">{SITE.name}<span className="text-accent">.</span></span>
         </Link>
 

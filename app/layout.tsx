@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cairo, Instrument_Serif, Manrope } from "next/font/google";
+import { El_Messiri, IBM_Plex_Sans_Arabic, Instrument_Serif, Manrope } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -7,17 +7,28 @@ import { Animations } from "@/components/Animations";
 import { SITE } from "@/lib/config";
 import "./globals.css";
 
+// English: refined serif for headlines, clean geometric sans for reading.
 const display = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
   style: ["normal", "italic"],
   variable: "--font-display",
+  display: "swap",
 });
-const body = Manrope({ subsets: ["latin"], variable: "--font-body" });
-const arabic = Cairo({
+const body = Manrope({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+
+// Arabic: elegant display face for headlines, highly legible UI sans for body text.
+const arabicDisplay = El_Messiri({
   subsets: ["arabic", "latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-arabic-display",
+  display: "swap",
+});
+const arabic = IBM_Plex_Sans_Arabic({
+  subsets: ["arabic", "latin"],
+  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-arabic",
-  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
 });
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -45,7 +56,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       lang={locale}
       dir={dir}
       suppressHydrationWarning
-      className={`${display.variable} ${body.variable} ${arabic.variable}`}
+      className={`${display.variable} ${body.variable} ${arabic.variable} ${arabicDisplay.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

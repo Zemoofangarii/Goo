@@ -42,7 +42,7 @@
   --color-accent: var(--accent);
   --color-accent-2: var(--accent-2);
   --color-accent-ink: var(--accent-ink);
-  --font-display: var(--font-display), var(--font-arabic), serif;
+  --font-display: var(--font-display), var(--font-arabic-display), serif;
   --font-sans: var(--font-body), var(--font-arabic), system-ui, sans-serif;
 }
 
@@ -57,19 +57,29 @@ body {
   font-family: var(--font-body), var(--font-arabic), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  line-height: 1.6;
   transition: background-color 0.4s ease, color 0.4s ease;
 }
 
-/* Arabic: use Cairo everywhere, no italic serif */
-[dir="rtl"] body,
-[dir="rtl"] .font-display {
+/* Arabic: IBM Plex Sans Arabic for text, El Messiri for headlines.
+   No letter-spacing on Arabic (it breaks letter joining); more line-height
+   than Latin so diacritics and ascenders are not clipped. */
+[dir="rtl"] body {
   font-family: var(--font-arabic), system-ui, sans-serif;
   letter-spacing: 0;
+  line-height: 1.75;
 }
-[dir="rtl"] .font-display {
-  font-weight: 700;
-  line-height: 1.2;
+[dir="rtl"] .font-display,
+[dir="rtl"] .display {
+  font-family: var(--font-display), var(--font-arabic-display), serif;
+  font-weight: 400; /* Instrument Serif has a single weight; avoids faux bold */
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+  text-wrap: balance;
 }
+[dir="rtl"] .text-gradient { padding-block: 0.1em; }
+[dir="rtl"] [class*="tracking-"],
+[dir="rtl"] .uppercase { letter-spacing: 0; text-transform: none; }
 
 ::selection {
   background: var(--accent);
