@@ -22,10 +22,10 @@ export async function getSessionUser() {
 }
 
 /** Use at the top of every admin page / action. */
-export async function requireAdmin(locale: string) {
+export async function requireAdmin() {
   const user = await getSessionUser();
   if (!user || user.role !== "admin") {
-    redirect({ href: "/login?next=/admin", locale });
+    redirect("/login?next=/admin");
   }
   return user!;
 }

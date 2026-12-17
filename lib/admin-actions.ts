@@ -1,0 +1,137 @@
+"use server";
+import { revalidatePath } from "next/cache";
+import { z } from "zod";
+import { createClient } from "./supabase/server";
+import { requireAdmin } from "./auth";
+import { redirect } from "@/i18n/routing";
+
+async function guard() {
+  await requireAdmin();
+  return { sb: await createClient() };
+}
+const refresh = () => revalidatePath("/", "layout");
+
+/* ───────── units ───────── */
+const unitSchema = z.object({
+  slug: z.string().trim().min(2).regex(/^[a-z0-9-]+$/, "slug"),
+  title_en: z.string().trim().min(1),
+  title_ar: z.string().trim().min(1),
+  description_en: z.string().default(""),
+  description_ar: z.string().default(""),
+  city_en: z.string().default(""),
+  city_ar: z.string().default(""),
+  district_en: z.string().default(""),
+  district_ar: z.string().default(""),
+  price_daily: z.coerce.number().min(0),
+  price_weekly: z.coerce.number().min(0),
+  price_monthly: z.coerce.number().min(0),
+  currency: z.string().trim().min(3).max(3).default("EGP"),
+  bedrooms: z.coerce.number().int().min(0),
+  bathrooms: z.coerce.number().int().min(0),
+  guests: z.coerce.number().int().min(1),
+  area_sqm: z.coerce.number().int().min(1),
+});
+
+export async function saveUnit(fd: FormData) {
+  const { sb } = await guard();
+  const id = String(fd.get("id") ?? "");
+  const parsed = unitSchema.safeParse(Object.fromEntries(fd));
+  if (!parsed.success) throw new Error("Invalid unit data: " + parsed.error.issues.map((i) => i.path.join(".")).join(", "));
+
+  // images: pasted URLs + uploaded files
+  const urls = String(fd.get("image_urls") ?? "").split("\n").map((s) => s.trim()).filter(Boolean);
+  const files = fd.getAll("files").filter((f): f is File => f instanceof File && f.size > 0);
+  for (const file of files) {
+    const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "");
+    const path = `${parsed.data.slug}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+    const { error } = await sb.storage.from("unit-images").upload(path, file, { contentType: file.type, upsert: false });
+    if (error) throw new Error("Upload failed: " + error.message);
+    urls.push(sb.storage.from("unit-images").getPublicUrl(path).data.publicUrl);
+  }
+
+  const floorRaw = String(fd.get("floor") ?? "");
+  const row = {
+    ...parsed.data,
+    floor: floorRaw === "" ? null : Number(floorRaw),
+    amenities: fd.getAll("amenities").map(String),
+    images: urls,
+    is_featured: fd.get("is_featured") === "on",
+    is_published: fd.get("is_published") === "on",
+  };
+
+  const { error } = id ? await sb.from("units").update(row).eq("id", id) : await sb.from("units").insert(row);
+  if (error) throw new Error(error.message);
+  refresh();
+  redirect("/admin/units");
+}
+
+export async function deleteUnit(id: string) {
+  const { sb } = await guard();
+  await sb.from("units").delete().eq("id", id);
+  refresh();
+}
+
+/* ───────── bookings ───────── */
+export async function setBookingStatus(id: string, status: "pending" | "confirmed" | "cancelled") {
+  const { sb } = await guard();
+  await sb.from("bookings").update({ status }).eq("id", id);
+  refresh();
+}
+
+/* ───────── inquiries ───────── */
+export async function markInquiryRead(id: string) {
+  const { sb } = await guard();
+  await sb.from("inquiries").update({ is_read: true }).eq("id", id);
+  refresh();
+}
+export async function deleteInquiry(id: string) {
+  const { sb } = await guard();
+  await sb.from("inquiries").delete().eq("id", id);
+  refresh();
+}
+
+/* ───────── testimonials ───────── */
+export async function saveTestimonial(fd: FormData) {
+  const { sb } = await guard();
+  const id = String(fd.get("id") ?? "");
+  const row = {
+    name: String(fd.get("name") ?? "").trim(),
+    role_en: String(fd.get("role_en") ?? ""),
+    role_ar: String(fd.get("role_ar") ?? ""),
+    text_en: String(fd.get("text_en") ?? ""),
+    text_ar: String(fd.get("text_ar") ?? ""),
+    rating: Math.min(5, Math.max(1, Number(fd.get("rating") ?? 5))),
+    is_published: fd.get("is_published") === "on",
+  };
+  if (!row.name || !row.text_en || !row.text_ar) return;
+  if (id) await sb.from("testimonials").update(row).eq("id", id);
+  else await sb.from("testimonials").insert(row);
+  refresh();
+}
+export async function deleteTestimonial(id: string) {
+  const { sb } = await guard();
+  await sb.from("testimonials").delete().eq("id", id);
+  refresh();
+}
+
+/* ───────── faqs ───────── */
+export async function saveFaq(fd: FormData) {
+  const { sb } = await guard();
+  const id = String(fd.get("id") ?? "");
+  const row = {
+    q_en: String(fd.get("q_en") ?? ""),
+    q_ar: String(fd.get("q_ar") ?? ""),
+    a_en: String(fd.get("a_en") ?? ""),
+    a_ar: String(fd.get("a_ar") ?? ""),
+    sort: Number(fd.get("sort") ?? 0),
+  };
+  if (!row.q_en || !row.q_ar || !row.a_en || !row.a_ar) return;
+  if (id) await sb.from("faqs").update(row).eq("id", id);
+  else await sb.from("faqs").insert(row);
+  refresh();
+}
+export async function deleteFaq(id: string) {
+  const { sb } = await guard();
+  await sb.from("faqs").delete().eq("id", id);
+  refresh();
+}

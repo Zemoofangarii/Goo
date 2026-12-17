@@ -260,3 +260,8 @@ textarea.field {
 .table-x tr:last-child td {
   border-bottom: 0;
 }
+
+.js .split-word { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .js .split-word { visibility: visible; } }
+
+@keyframes fade { from { opacity: 0; transform: scale(1.03); } to { opacity: 1; transform: none; } }

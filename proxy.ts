@@ -1,14 +1,10 @@
-import createIntlMiddleware from "next-intl/middleware";
 import { createServerClient } from "@supabase/ssr";
-import { NextRequest } from "next/server";
-import { routing } from "./i18n/routing";
+import { NextRequest, NextResponse } from "next/server";
 
-const intl = createIntlMiddleware(routing);
-
+/** Keeps the Supabase session fresh (only when Supabase is configured). */
 export default async function proxy(request: NextRequest) {
-  const response = intl(request);
+  const response = NextResponse.next({ request });
 
-  // Keep the Supabase session fresh (only when configured).
   if (
     process.env.NEXT_PUBLIC_SUPABASE_URL &&
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY

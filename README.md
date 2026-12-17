@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Goo — furnished apartment rentals (daily · weekly · monthly)
 
-## Getting Started
+Next.js 16 · Supabase · Three.js (R3F) · GSAP · next-intl (EN/AR, LTR/RTL — language is a cookie, never in the URL) · next-themes (light/dark) · Tailwind v4
 
-First, run the development server:
+## Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Without Supabase keys the site runs on built-in demo data (`lib/seed.ts`) and `/admin` shows a setup notice.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Connect Supabase
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Create a project at supabase.com.
+2. SQL Editor → paste and run `supabase/migrations/0001_init.sql` (tables, RLS, storage bucket `unit-images`).
+3. `cp .env.example .env.local` and fill `NEXT_PUBLIC_SUPABASE_URL` + `NEXT_PUBLIC_SUPABASE_ANON_KEY` (Project Settings → API).
+4. Authentication → Users → **Add user** (email + password) for yourself.
+5. Make that user an admin (SQL Editor):
+   ```sql
+   update public.profiles set role = 'admin'
+   where id = (select id from auth.users where email = 'you@example.com');
+   ```
+6. Sign in at `/login` → `/admin`.
 
-## Learn More
+## What the admin can manage
 
-To learn more about Next.js, take a look at the following resources:
+| Section | Controls |
+|---|---|
+| Apartments | bilingual title/description/location, daily/weekly/monthly prices, specs, amenities, image upload, featured + published flags |
+| Bookings | review requests, confirm / cancel (confirmed dates block new requests) |
+| Messages | contact-form inbox, mark read, delete |
+| Testimonials / FAQs | bilingual content shown on the home page |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Admin writes are checked twice: in the server action (`requireAdmin`) and by Supabase RLS (`is_admin()`).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Where things live
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `lib/config.ts` — brand name, contact details, amenities list (rebrand here)
+- `messages/en.json`, `messages/ar.json` — all UI copy
+- `app/globals.css` — design tokens (light/dark palette, buttons, fields)
+- `components/Hero3D.tsx` — Three.js city scene · `components/Animations.tsx` — GSAP scroll effects
+- `lib/pricing.ts` — stays of 7+ nights use the weekly rate/night, 28+ use the monthly rate/night
+- `i18n/request.ts` — picks the language: `NEXT_LOCALE` cookie → browser language → English. The header toggle sets the cookie (`setLocale` in `lib/actions.ts`)
+- `proxy.ts` — Supabase session refresh
