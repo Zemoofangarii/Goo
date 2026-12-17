@@ -33,7 +33,7 @@ export async function UnitForm({ unit }: { unit?: Unit }) {
           labels={{
             city: t("city"), district: t("district"), selectCity: t("selectCity"), selectDistrict: t("selectDistrict"),
             searchCity: t("searchCity"), searchDistrict: t("searchDistrict"), noResults: t("noResults"),
-            useCustom: t("useCustom"), pickCityFirst: t("pickCityFirst"),
+            useCustom: t.raw("useCustom") as string, pickCityFirst: t("pickCityFirst"),
           }}
         />
       </section>
